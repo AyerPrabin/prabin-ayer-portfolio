@@ -1,0 +1,38 @@
+# Weekly: JD Esports Arena totals -> stats.json (runs on GitHub, no laptop needed).
+# Uses the arena's public read-only RPCs with its publishable key (the same key the public site ships).
+name: Live stats
+on:
+  schedule:
+    - cron: '15 3 * * 1'   # Monday 03:15 UTC = 09:00 Nepal
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read live totals
+        env:
+          SB_URL: https://cnoxvqvpmgowdiyrrusv.supabase.co
+          SB_KEY: sb_publishable_5n7uzH5crKrLe8A75K6OVQ_C_di-jil
+        run: |
+          rpc() { curl -sf -X POST "$SB_URL/rest/v1/rpc/$1" -H "apikey: $SB_KEY" -H "Content-Type: application/json" -d '{}'; }
+          rpc get_arena_stats > a.json
+          rpc get_arena_totals > t.json
+          python3 - <<'PY'
+          import json, datetime
+          a = json.load(open('a.json'))[0]; t = json.load(open('t.json'))
+          players = int(a['players']); events = len(t); signups = sum(int(x['squads']) for x in t)
+          if players < 100: raise SystemExit('no sane data, skipped')
+          new = {"players": f"{players}+", "signups": f"{signups}+", "events": f"{events}+", "updated": datetime.date.today().isoformat()}
+          open('stats.json', 'w').write(json.dumps(new, separators=(',', ':')))
+          print(new)
+          PY
+          rm a.json t.json
+      - name: Commit if changed
+        run: |
+          git diff --quiet stats.json && { echo unchanged; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json && git commit -m "Live stats: $(cat stats.json)" && git push
