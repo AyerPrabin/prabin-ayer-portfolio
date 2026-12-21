@@ -25,21 +25,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v=8">
 <style>
-.logo-badge{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold-l);font-size:.78rem;flex-shrink:0}
-.skill-section{margin-bottom:4rem}
-.skill-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
-.skill-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
-.skill-icon.tech{background:rgba(126,168,255,.12);border:1px solid rgba(126,168,255,.3)}
-.skill-icon.hosp{background:rgba(212,149,106,.12);border:1px solid rgba(212,149,106,.3)}
-.skill-panel{background:var(--panel);border:1px solid var(--line);padding:1.8rem}
-.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
-.dev-tag{padding:.3rem .8rem;border-radius:4px;background:rgba(126,168,255,.08);border:1px solid rgba(126,168,255,.25);color:#7ea8ff;font-size:.68rem;font-weight:600;letter-spacing:.02em}
-.ops-list{list-style:none;color:var(--body);font-size:.85rem;line-height:2.1}
-.hosp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-@media(max-width:820px){.hosp-grid{grid-template-columns:1fr}}
-.cert-list{display:flex;flex-direction:column;gap:.6rem}
-.cert-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--panel-2);border:1px solid var(--line);font-size:.85rem}
-.cert-row .ok{color:var(--green)}
+.expertise { width:min(88%,1160px); margin:auto; padding:clamp(115px,11vw,165px) 0 80px }
+.expertise header { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:24px; padding-bottom:42px }
+.expertise h1,.expertise h2 { font-family:'Playfair Display',Georgia,serif; font-weight:500; line-height:1.12; letter-spacing:-.04em }
+.expertise h1 { font-size:clamp(3rem,6.4vw,6.2rem) }
+.expertise em,.expertise header a b { color:var(--gold-l) }
+.expertise small,.expertise header b { font:500 .75rem 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase }
+.expertise header a { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #494239; font-size:.94rem }
+.expertise header a:hover { color:var(--gold-l) }
+.discipline { --accent:#93baff; display:grid; grid-template-columns: 36% 1fr; gap:6%; border-top:1px solid #393940; padding:44px 0 56px; scroll-margin-top:80px }
+#hospitality { --accent:var(--gold-l) }
+.discipline small { color:var(--accent); display:flex; align-items:center; gap:14px }
+.discipline small:after { content:''; width:48px; height:1px; background:currentColor }
+.discipline h2 { font-size:clamp(2rem,3.3vw,3.25rem); margin:12px 0 24px }
+.example { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:end; padding:24px; min-height:310px; overflow:hidden; border-radius:16px; background:#12151f; box-shadow:inset 0 0 0 1px #ffffff21 }
+.example img,.example:before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .45s }
+.example:before { content:''; background:linear-gradient(transparent 14%,#06070bd9 58%,#06070b 100%); z-index:-1 }
+.example strong { font-size:1.28rem; font-weight:600; color:white }
+.example p { font-size:.95rem; line-height:1.55; color:#e0e1e6; margin:6px 0 16px }
+.example span { font-weight:500; font-size:.92rem; color:var(--accent) }
+.example:hover span { text-decoration:underline; text-underline-offset:5px }
+@media(prefers-reduced-motion:no-preference){ .example:hover img { transform:scale(1.045) } }
+.skill-set + .skill-set { border-top:1px solid var(--line); margin-top:20px; padding-top:20px }
+.skill-set h3 { display:flex; align-items:center; gap:12px; font-size:1.06rem; font-weight:500; margin-bottom:10px }
+.skill-set svg { fill:none; stroke:var(--accent); stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; width:22px; height:22px }
+.skill-set ul { list-style:none; display:flex; flex-wrap:wrap; gap:7px }
+.skill-set li { font-size:.9rem; font-weight:400; color:#d7dce7; background:#13161e; border:1px solid #282e3b; padding:5px 11px; border-radius:7px }
+.skill-set p { color:#c3c3ca; margin-left:34px }
+@media(max-width:800px){
+ .discipline { grid-template-columns:1fr; gap:28px; padding:32px 0 40px }
+ .example { min-height:245px; padding:20px }
+ .expertise header { padding-bottom:26px; gap:14px }
+ .expertise header div { display:flex; gap:20px; flex-wrap:wrap }
+ .expertise header a { font-size:.87rem; gap:7px }
+ .skill-set li { font-size:.85rem; padding:5px 9px }
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","url":"https://ayerprabin.com/skills","name":"Skills | Prabin Ayer","isPartOf":{"@id":"https://ayerprabin.com/#site"},"about":{"@id":"https://ayerprabin.com/#me"},"author":{"@id":"https://ayerprabin.com/#me"}}
@@ -60,46 +80,76 @@
   </div>
 </nav>
 
-<header class="page-hero">
-  <div class="sec-eyebrow reveal">Dual Expertise</div>
-  <h1 class="sec-title reveal">Technical &amp; Professional <em>Skills</em></h1>
-  <p class="sec-sub reveal">The tools I use in my projects (the same list as my CV), and what hotel and bar work has taught me.</p>
-</header>
-
-<section class="block" style="padding-top:0">
-
-  <div class="skill-section">
-    <div class="skill-head reveal"><div class="skill-icon tech">💻</div><h2 class="sec-title" style="margin:0">Computing Science</h2></div>
-    <div class="skill-panel reveal">
-      <div class="skills-t" style="margin-top:0">Languages</div>
-      <div class="tag-row"><span class="dev-tag">SQL</span><span class="dev-tag">Python</span><span class="dev-tag">TypeScript</span><span class="dev-tag">JavaScript</span><span class="dev-tag">Java (Android)</span><span class="dev-tag">C</span><span class="dev-tag">HTML / CSS</span></div>
-      <div class="skills-t">Frameworks and tools</div>
-      <div class="tag-row"><span class="dev-tag">Supabase / PostgreSQL</span><span class="dev-tag">FastAPI</span><span class="dev-tag">React (Vite)</span><span class="dev-tag">Git and GitHub</span><span class="dev-tag">GitHub Actions (CI)</span><span class="dev-tag">Docker</span><span class="dev-tag">Android</span><span class="dev-tag">Linux (basic)</span></div>
-      <div class="skills-t">Data and backend</div>
-      <div class="tag-row"><span class="dev-tag">PostgreSQL data modelling</span><span class="dev-tag">Transactions and row locking</span><span class="dev-tag">Row-level security</span><span class="dev-tag">REST APIs</span><span class="dev-tag">Edge Functions</span></div>
-      <div class="skills-t">Testing</div>
-      <div class="tag-row"><span class="dev-tag">pytest</span><span class="dev-tag">Vitest</span><span class="dev-tag">Playwright</span><span class="dev-tag">Debugging live production data</span></div>
+<main class="expertise">
+  <header>
+    <h1>Skills in <em>practice</em></h1>
+    <div>
+      <a href="#computing"><b>01</b> Computing &darr;</a>
+      <a href="#hospitality"><b>02</b> Hospitality &darr;</a>
     </div>
-  </div>
-
-  <div class="skill-section">
-    <div class="skill-head reveal"><div class="skill-icon hosp">🍸</div><h2 class="sec-title" style="margin:0">Hospitality</h2></div>
-    <div class="skill-panel reveal">
-      <div class="hosp-grid">
-        <div>
-          <div class="skills-t" style="margin-top:0">Core Skills</div>
-          <ul class="ops-list">
-            <li>Making classic and contemporary cocktails to spec</li>
-            <li>Restaurant table service: greeting, seating, orders, allergies passed to the kitchen</li>
-            <li>Restocking, ice and glassware during busy service</li>
-            <li>Calm under pressure, fast learner in new venues, good team communication</li>
-          </ul>
-        </div>
-      </div>
+  </header>
+  <section class="discipline" id="computing">
+    <div>
+      <small>01 / Software</small>
+      <h2>Computing</h2>
+      <a class="example" href="computing#jd-esports-arena">
+        <img src="assets/img/jd-arena.jpg" alt="">
+        <strong>JD Esports Arena</strong>
+        <p>I use PostgreSQL row locks to stop players from spending the same points twice.</p>
+        <span>Explore the project &nearr;</span>
+      </a>
     </div>
-  </div>
+    <div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg>Languages</h3>
+      <ul><li>SQL</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java (Android)</li><li>C</li><li>HTML / CSS</li></ul>
+    </div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Frameworks and tools</h3>
+      <ul><li>Supabase / PostgreSQL</li><li>FastAPI</li><li>React (Vite)</li><li>Git and GitHub</li><li>GitHub Actions (CI)</li><li>Docker</li><li>Android</li><li>Linux (basic)</li></ul>
+    </div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>Data and backend</h3>
+      <ul><li>PostgreSQL data modelling</li><li>Transactions and row locking</li><li>Row-level security</li><li>REST APIs</li><li>Edge Functions</li></ul>
+    </div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Testing</h3>
+      <ul><li>pytest</li><li>Vitest</li><li>Playwright</li><li>Debugging live production data</li></ul>
+    </div>
 
-</section>
+    </div>
+  </section>
+  <section class="discipline" id="hospitality">
+    <div>
+      <small>02 / Service</small>
+      <h2>Hospitality</h2>
+      <a class="example" href="hospitality">
+        <img src="assets/img/espresso-martini.webp" alt="" loading="lazy">
+        <strong>Behind the bar</strong>
+        <p>My shifts cover everything from preparing the bar to serving guests at their tables.</p>
+        <span>See where I&rsquo;ve worked &nearr;</span>
+      </a>
+    </div>
+    <div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18l-9 10zM12 14v7M7 21h10M7 8h10"/></svg>Cocktail preparation</h3>
+      <p>I make classic and contemporary cocktails to each venue&rsquo;s specifications.</p>
+    </div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18h20M4 15a8 8 0 0 1 16 0zM12 7V4M10 4h4"/></svg>Table service</h3>
+      <p>I welcome and seat guests, take orders and pass allergy information to the kitchen.</p>
+    </div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v14H3zM3 11h18M9 11v9M15 11v9"/></svg>Bar operations</h3>
+      <p>I keep ice, glassware and stock ready during busy service.</p>
+    </div>
+    <div class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18v-2a5 5 0 0 1 10 0v2M8 4a3 3 0 1 0 0 6 3 3 0 1 0 0-6M16 5a3 3 0 0 1 0 6M16 13q5 0 5 5"/></svg>Teamwork</h3>
+      <p>I learn new routines quickly and keep communication clear when service gets busy.</p>
+    </div>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div><div class="foot-logo">Prabin Ayer</div><div class="foot-sub">© 2026 Prabin Ayer · Built with technical precision</div></div>
