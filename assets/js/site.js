@@ -6,12 +6,12 @@
 function toggleMenu() {
   const h = document.getElementById('hamburger'), n = document.getElementById('nav-links');
   if (!h || !n) return;
-  h.classList.toggle('open'); n.classList.toggle('open');
+  h.classList.toggle('open'); h.setAttribute('aria-expanded', String(n.classList.toggle('open')));
 }
 function closeMenu() {
   const h = document.getElementById('hamburger'), n = document.getElementById('nav-links');
   if (!h || !n) return;
-  h.classList.remove('open'); n.classList.remove('open');
+  h.classList.remove('open'); n.classList.remove('open'); h.setAttribute('aria-expanded', 'false');
 }
 
 /* Call from an <img onerror="imgFallback(this)">. Marks the parent .img-slot
@@ -96,3 +96,7 @@ function imgFallback(img) {
     })
     .catch(() => {});
 })();
+document.addEventListener('keydown', event => {
+  const menu = document.querySelector('#hamburger.open');
+  if (event.key === 'Escape' && menu) { closeMenu(); menu.focus(); }
+});

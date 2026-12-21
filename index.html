@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 <noscript><style>.dot-photo{opacity:1}</style></noscript>
 <link rel="stylesheet" href="assets/css/intro.css?v=1">
 <script>/* opening title card: first visit of the session only, never with reduced motion (assets/js/intro.js) */
@@ -238,7 +238,7 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
 
 <nav>
   <a class="nav-l" href="./" aria-label="Prabin Ayer, home"><span class="logo-swap"><img class="logo-img" src="/assets/img/logo-a.png" width="38" height="38" alt=""><img class="logo-img logo-b" src="/assets/img/logo-b.png" width="38" height="38" alt=""></span><span class="nav-name">Prabin Ayer</span></a>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  <button class="hamburger" id="hamburger" aria-label="Navigation menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   <div class="nav-links" id="nav-links">
     <a href="./" class="active" onclick="closeMenu()">Overview</a>
     <a href="computing" onclick="closeMenu()">Projects</a>
@@ -251,13 +251,13 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
 <section id="hero">
   <div class="hero-word" aria-hidden="true" data-text="DEVELOPER">DEVELOPER</div>
   <div class="hero-inner">
-    <p class="hero-eyebrow"><span class="dot"></span>London · Graduate software engineer · from Aug 2027</p>
+    <p class="hero-eyebrow"><span class="dot"></span>London · Available from August 2027</p>
     <h1 class="hero-name reveal">Prabin Ayer</h1>
-    <p class="hero-tagline reveal"><span class="tech">Builds it. Ships it. Runs it in production.</span></p>
-    <p class="hero-desc reveal">Final-year Computing Science at Coventry University London (71% First Class average at Level 5), graduating July 2027. I designed, built and run a live tournament and points-wallet platform with real payments: PostgreSQL, TypeScript Edge Functions and an Android app. Open to graduate software engineering roles anywhere in the UK.</p>
+    <p class="hero-tagline reveal"><span class="tech">Graduate software engineer</span></p>
+    <p class="hero-desc reveal">I built and run JD Esports Arena, a tournament platform with live brackets, a points wallet and real payments. I work with PostgreSQL, TypeScript and Android. I graduate from Coventry University London in July 2027 and am looking for software roles across the UK.</p>
     <div class="hero-cta reveal">
-      <a href="assets/Prabin_Ayer_CV.pdf" class="btn btn-gold" download>Download CV</a>
-      <a href="computing" class="btn btn-ghost">See My Work</a>
+      <a href="computing" class="btn btn-gold">View projects <span aria-hidden="true">&#8599;</span></a>
+      <a href="assets/Prabin_Ayer_CV.pdf" class="btn btn-ghost" download>Download CV</a>
       <a href="https://github.com/AyerPrabin" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
     </div>
     <p class="hero-live"><span class="pulse" aria-hidden="true"></span><span><a href="https://jdesport.co.uk" target="_blank" rel="noopener">jdesport.co.uk</a> is live: <b data-stat="players">490+</b> players, <b data-stat="events">30+</b> events<span class="hero-live-date" hidden>, counted <time data-stat-date="updated"></time></span></span></p>
@@ -409,7 +409,7 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
   </div>
 </footer>
 <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/site.js?v=5"></script>
 <script type="module" src="assets/js/dot-hero.js?v=24"></script>
 <script>window.jdIntro.then(function(){setTimeout(function(){var s=document.getElementById('dot-stage');if(s&&!s.classList.contains('gl-on'))s.classList.add('revealed','no-gl')},5000)})</script>
 <script src="assets/js/chat-widget.js?v=2"></script>
