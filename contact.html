@@ -60,8 +60,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ContactPage","url":"https://ayerprabin.com/contact","name":"Contact and Hire | Prabin Ayer","isPartOf":{"@id":"https://ayerprabin.com/#site"},"about":{"@id":"https://ayerprabin.com/#me"},"author":{"@id":"https://ayerprabin.com/#me"}}
 </script>
+<link rel="stylesheet" href="assets/css/editorial.css?v=1">
 </head>
-<body>
+<body class="folio-contact">
 <div class="scroll-progress"><div class="scroll-progress-bar" id="sp"></div></div>
 
 <nav>
@@ -76,9 +77,11 @@
   </div>
 </nav>
 
-<header class="page-hero" style="text-align:center">
-  <h1 class="sec-title reveal" style="margin-left:auto;margin-right:auto">Hiring a graduate engineer for 2027?</h1>
-  <p class="sec-sub reveal" style="margin-left:auto;margin-right:auto">Everything a recruiter needs is in this box. For anything else, use the form below.</p>
+<header class="page-hero">
+  <div class="sec-eyebrow">Contact</div>
+  <h1 class="sec-title">Get in <em>touch</em></h1>
+  <p class="sec-sub">I&rsquo;m looking for a graduate software engineering role in the UK starting in August 2027.</p>
+  <div class="quick-links"><a href="#message">Write a message &darr;</a><a href="computing">View projects &nearr;</a></div>
 </header>
 
 <section class="block" style="padding-top:0;padding-bottom:2.5rem">
@@ -109,7 +112,7 @@
       <div class="mini-row">
         <div class="mini-card reveal">
           <span class="mini-k">Email Me</span>
-          <span class="mini-v" style="word-break:break-all">ayerprabin95@gmail.com</span>
+          <a class="mini-v" style="overflow-wrap:anywhere" href="mailto:ayerprabin95@gmail.com">ayerprabin95@gmail.com</a>
         </div>
         <div class="mini-card reveal">
           <span class="mini-k">Based in</span>
@@ -127,7 +130,7 @@
       </div>
     </div>
 
-    <div class="form-card reveal">
+    <div class="form-card reveal" id="message">
       <form id="contact-form" action="mailto:ayerprabin95@gmail.com" method="get">
         <div class="form-row">
           <div class="field"><label for="cf-name">Full Name</label><input id="cf-name" type="text" name="name" placeholder="Your name" autocomplete="name" required></div>
@@ -143,7 +146,7 @@
           <label for="cf-message">Your Message</label>
           <textarea id="cf-message" rows="6" name="message" placeholder="What would you like to talk about?" required></textarea>
         </div>
-        <button type="submit" class="btn btn-gold" style="width:100%">Send Message →</button>
+        <button type="submit" class="btn btn-gold" style="width:100%">Open email draft →</button>
         <p class="form-note" id="cf-note" style="margin-top:.8rem;font-size:.8rem;color:var(--body)">This opens your email app with the message filled in. Or email ayerprabin95@gmail.com directly.</p>
       </form>
       <script>
