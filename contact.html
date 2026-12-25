@@ -61,7 +61,7 @@
 {"@context":"https://schema.org","@type":"ContactPage","url":"https://ayerprabin.com/contact","name":"Contact and Hire | Prabin Ayer","isPartOf":{"@id":"https://ayerprabin.com/#site"},"about":{"@id":"https://ayerprabin.com/#me"},"author":{"@id":"https://ayerprabin.com/#me"}}
 </script>
 <link rel="stylesheet" href="assets/css/editorial.css?v=1">
-<link rel="stylesheet" href="assets/css/studio.css?v=1">
+<link rel="stylesheet" href="assets/css/studio.css?v=2">
 </head>
 <body class="folio-contact">
 <div class="scroll-progress"><div class="scroll-progress-bar" id="sp"></div></div>
@@ -74,7 +74,7 @@
     <a href="computing" onclick="closeMenu()">Projects</a>
     <a href="skills" onclick="closeMenu()">Skills</a>
     <a href="certificates" onclick="closeMenu()">Certificates</a>
-    <a href="contact" class="nav-cta active" onclick="closeMenu()">Contact</a>
+    <a href="contact" class="nav-cta active" aria-current="page" onclick="closeMenu()">Contact</a>
   </div>
 </nav>
 
@@ -114,6 +114,7 @@
         <div class="mini-card reveal">
           <span class="mini-k">Email Me</span>
           <a class="mini-v" style="overflow-wrap:anywhere" href="mailto:ayerprabin95@gmail.com">ayerprabin95@gmail.com</a>
+          <button id="copy-email" type="button" hidden aria-live="polite">Copy email</button>
         </div>
         <div class="mini-card reveal">
           <span class="mini-k">Based in</span>
@@ -180,5 +181,6 @@
 <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script src="assets/js/site.js?v=5"></script>
 <script src="assets/js/chat-widget.js?v=2"></script>
+<script src="assets/js/actions.js"></script>
 </body>
 </html>
