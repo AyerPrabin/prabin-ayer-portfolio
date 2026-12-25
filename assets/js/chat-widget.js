@@ -12,13 +12,13 @@
     [['who', 'about', 'yourself', 'summary', 'introduce', 'prabin'],
       "Prabin Ayer is a final-year BSc Computing Science student at Coventry University London (71% First Class average at Level 5), graduating July 2027. He designed, built and runs JD Esports Arena, a live tournament and points-wallet platform with real payments, and funds his degree with hotel, bar and overnight shifts."],
     [['project', 'projects', 'built', 'build', 'portfolio', 'work', 'made'],
-      "Main projects: 1) JD Esports Arena (jdesport.co.uk): live tournaments, wallet ledger with row locks, Postgres row-level security, Edge Functions. 2) JD Admin: a small Android app that matches incoming payment notifications to players. 3) jd-ledger: FastAPI + Postgres ledger with idempotency keys, load-tested with k6 (21,781 transfers from 200 concurrent users, 0 errors). See the Computing Science page."],
+      "Main projects: 1) JD Esports Arena (jdesport.co.uk): live tournaments, wallet ledger with row locks, Postgres row-level security, Edge Functions. 2) JD Admin: a small Android app that matches incoming payment notifications to players. 3) jd-ledger: FastAPI + Postgres ledger with idempotency keys, load-tested with k6 (21,781 transfers from 200 concurrent users, 0 errors). See the Projects page."],
     [['jd', 'esports', 'arena', 'jdesport', 'tournament', 'platform', 'live', 'players', 'users'],
-      "JD Esports Arena (jdesport.co.uk) is live with real players and real payments: tournaments, brackets, a points wallet, chat and an admin app. Built on Supabase/Postgres with row-level security, SECURITY DEFINER functions and Deno Edge Functions. There's a design doc, post-mortem and load test linked on the Computing Science page."],
+      "JD Esports Arena (jdesport.co.uk) is live with real players and real payments: tournaments, brackets, a points wallet, chat and an admin app. Built on Supabase/Postgres with row-level security, SECURITY DEFINER functions and Deno Edge Functions. There's a design doc, post-mortem and load test linked on the Projects page."],
     [['ledger', 'wallet', 'payment', 'payments', 'money', 'idempotency', 'lock', 'concurrency', 'load', 'k6'],
       "The arena wallet uses row locks (SELECT FOR UPDATE), conditional updates and a balance >= 0 check, so balances can't go negative under concurrent spending. The separate jd-ledger project adds idempotency keys and ordered locks; its k6 load test ran 21,781 transfers from 200 concurrent users with 0 errors and every invariant held."],
     [['incident', 'postmortem', 'post-mortem', 'outage', 'egress', 'failure', 'mistake'],
-      "In November 2026 the arena hit its database egress limit and was blocked. Prabin found the cause (heavy polling and large payloads), cut traffic, added limits, and wrote a public post-mortem. It's linked on the Computing Science page."],
+      "In November 2026 the arena hit its database egress limit and was blocked. Prabin found the cause (heavy polling and large payloads), cut traffic, added limits, and wrote a public post-mortem. It's linked on the Projects page."],
     [['skill', 'skills', 'stack', 'language', 'languages', 'tech', 'technologies', 'python', 'java', 'sql', 'javascript', 'typescript'],
       "Skills: Python, Java (Android), JavaScript/TypeScript, SQL. Postgres, Supabase, FastAPI, Deno Edge Functions, Git and GitHub Actions, k6 load testing. Plus customer-facing work under pressure from years of hospitality."],
     [['degree', 'university', 'uni', 'study', 'grade', 'grades', 'coventry', 'education', 'first'],
@@ -89,10 +89,26 @@
   const input = document.getElementById('chat-input');
   const sugg = document.getElementById('chat-sugg');
 
+  // Turn addresses and page names in our own answers into links (built as nodes, never as HTML).
+  const PAGES = { 'Projects page': 'computing', 'Hospitality page': 'hospitality', 'Contact page': 'contact' };
+  const LINK = /https?:\/\/\S+|[\w.]+@[\w.]+\.com|linkedin\.com\/in\/ayerprabin|github\.com\/AyerPrabin|jdesport\.co\.uk|(?:Projects|Hospitality|Contact) page/g;
+  function addLinks(div, text) {
+    let at = 0;
+    for (const m of text.matchAll(LINK)) {
+      const t = m[0], a = document.createElement('a');
+      a.href = PAGES[t] || (t.includes('@') ? 'mailto:' + t : /^http/.test(t) ? t : 'https://' + t);
+      if (/^https?:/.test(a.href) && a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.textContent = t.endsWith(CV) ? 'Prabin_Ayer_CV.pdf' : t;
+      if (t.endsWith(CV)) a.download = '';
+      div.append(text.slice(at, m.index), a);
+      at = m.index + t.length;
+    }
+    div.append(text.slice(at));
+  }
   function addMsg(text, cls) {
     const div = document.createElement('div');
     div.className = 'chat-msg ' + cls;
-    div.textContent = text;
+    if (cls === 'bot') addLinks(div, text); else div.textContent = text;
     body.appendChild(div);
     body.scrollTop = body.scrollHeight;
   }
