@@ -31,32 +31,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v=8">
-<noscript><style>.dot-photo{opacity:1}</style></noscript>
-<link rel="stylesheet" href="assets/css/intro.css?v=1">
-<script>/* opening title card: first visit of the session only, never with reduced motion (assets/js/intro.js) */
-window.jdIntro=new Promise(function(r){window.jdIntroDone=r});
-try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('pa_intro')&&!/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)){sessionStorage.setItem('pa_intro','1');document.documentElement.classList.add('intro-on')}}catch(e){}
-if(!document.documentElement.classList.contains('intro-on'))window.jdIntroDone();
-else setTimeout(function(){window.jdIntroDone();document.documentElement.classList.remove('intro-on')},7000);/* failsafe if intro.js never runs */</script>
 <style>
 .logo-badge{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;color:var(--gold-l);font-size:.78rem;flex-shrink:0}
 
-/* ── hero, take three: the portrait as a 3D dot sculpture (assets/js/dot-hero.js) standing in
-   front of one giant word. Dots follow the cursor; Reveal dissolves them into the real photo. ── */
-#hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2rem;padding:5.5rem 6% 0;overflow:hidden;isolation:isolate;
-  background:radial-gradient(60% 55% at 68% 58%,rgba(196,122,74,.16),transparent 70%),var(--bg)}
-.hero-word{position:absolute;left:0;right:0;top:calc(15svh - .14em);padding-top:.14em;/* background-clip:text only paints inside the box; line-height .8 was shaving the letter tops */z-index:-1;text-align:center;font-family:'Fraunces',serif;font-weight:700;font-size:clamp(4.6rem,17vw,17rem);line-height:.8;letter-spacing:-.03em;
-  background:linear-gradient(180deg,#e9d3a6 0%,var(--gold) 38%,rgba(107,85,48,.25) 78%,transparent 100%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
-/* on Reveal the word catches fire, like the dots handed their colour to it */
-.hero-word::after{content:attr(data-text);position:absolute;inset:0;background:linear-gradient(180deg,#ffb27a 0%,#e0531f 40%,rgba(140,30,8,.25) 80%,transparent 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity 1.2s ease .2s}
-#hero.is-revealed .hero-word::after{opacity:1}
-.hero-inner{position:relative;max-width:540px;padding-bottom:4.5rem}
-.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;line-height:1.6;text-transform:uppercase;color:var(--cream);opacity:.85;margin-bottom:1.4rem;display:flex;align-items:baseline;gap:.6rem}
-.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;transform:translateY(-1px)}
-.hero-name{font-family:'Fraunces',serif;font-size:clamp(3rem,6.4vw,5.6rem);font-weight:600;color:#fff;line-height:.98;letter-spacing:-.015em}
-.hero-tagline{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.35;margin:1.2rem 0 1.4rem}
-.hero-tagline .tech{color:var(--tech)}
 .glance{display:grid;grid-template-columns:1.6fr 1fr;gap:1.6rem;margin-top:1.4rem}
 @media(max-width:860px){.glance{grid-template-columns:1fr}}
 .glance-facts{background:var(--panel);border:1px solid var(--line);padding:1.6rem 1.8rem;margin:0;display:grid;gap:1rem}
@@ -70,52 +47,6 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
 .glance-proof a:last-child{border-bottom:0}
 .glance-proof a span{color:var(--gold)}
 .glance-proof a:hover{color:var(--gold-l)}
-.hero-tagline .hosp{color:var(--warm-l)}
-.hero-desc{color:var(--cream);opacity:.78;font-size:1rem;line-height:1.8;margin-bottom:2rem}
-.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
-/* live readout: real numbers from stats.json (refreshed daily from the production database) */
-.hero-live{margin-top:1.6rem;display:flex;align-items:center;gap:.7rem;font-size:.86rem;color:var(--body);line-height:1.5}
-.hero-live b{color:var(--cream);font-weight:600}
-.hero-live a{color:var(--cream);text-decoration:underline;text-decoration-color:var(--gold-m);text-underline-offset:3px}
-.hero-live a:hover{text-decoration-color:var(--gold-l)}
-.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
-.pulse::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--green);animation:pulse 2.2s ease-out infinite}
-@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.pulse::after{animation:none}}
-/* the stage: canvas + the real cut-out photo underneath, both pinned to the bottom edge */
-.dot-stage{position:relative;height:min(80svh,780px);width:min(53vw,calc(min(80svh,780px) * 1.3));justify-self:end}
-.dot-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dot-photo{position:absolute;bottom:0;left:50%;width:var(--photo-w,100%);height:auto;aspect-ratio:690/619;transform:translateX(-50%);opacity:0;transition:opacity 1.1s ease .15s;
-  -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 16%);mask-image:linear-gradient(0deg,transparent 0,#000 16%);pointer-events:none}
-.dot-stage.revealed .dot-photo{opacity:1}
-.dot-stage.no-gl .dot-photo{transition:none}
-.dot-reveal{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;border-radius:999px;
-  background:rgba(7,7,10,.72);border:1px solid var(--gold-m);color:var(--cream);font:500 .72rem/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,color .2s}
-.dot-reveal:hover{border-color:var(--gold-l);color:var(--gold-l)}
-.dot-reveal:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
-.dot-reveal .ring{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;box-shadow:0 0 10px rgba(217,147,95,.8)}
-@media(min-width:901px) and (max-width:1600px){.hero-word{left:auto;right:3%;top:5.2rem;font-size:8.6vw;text-align:right}}
-@media(max-width:900px){
-  #hero{grid-template-columns:1fr;padding:4.5rem 6% 0;gap:0}
-  .hero-word{top:11svh;font-size:clamp(2.6rem,13.4vw,8rem)}
-  .dot-stage{order:-1;justify-self:center;height:auto;aspect-ratio:1/1;max-height:62svh;width:100%}
-  .hero-inner{padding:1.2rem 0 3.5rem}
-}
-/* phones: get the buttons onto the first screen; the portrait shrinks, the eyebrow (said again in the tagline) goes */
-@media(max-width:600px){
-  #hero{padding-top:4.2rem}
-  .dot-stage{max-height:34svh}
-  .hero-word{top:9svh}
-  .hero-eyebrow{display:none}
-  .hero-inner{padding:.6rem 0 2.6rem}
-  .hero-name{font-size:2.6rem}
-  .hero-tagline{font-size:1.15rem;margin:.6rem 0 .8rem}
-  .hero-desc{font-size:.92rem;line-height:1.6;margin-bottom:1.2rem}
-  .hero-cta{gap:.5rem}
-  .hero-cta .btn{padding-left:.8rem;padding-right:.8rem;font-size:.82rem}
-  .hero-live{margin-top:1.1rem;font-size:.8rem}
-}
 
 /* ── the signature element: a real log, not a decorative stat bar. Interleaves actual
    code milestones (blue) with actual service milestones (copper) in one strip — makes
@@ -227,21 +158,16 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
 
 </style>
 <link rel="stylesheet" href="assets/css/editorial.css?v=1">
+<link rel="stylesheet" href="assets/css/studio.css?v=1">
 </head>
 <body class="folio-index">
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-bar t"></div><div class="intro-bar b"></div><div class="intro-flare"></div>
-  <div class="intro-c"><div class="intro-pre"></div><div class="intro-name">Prabin Ayer</div><div class="intro-sub"><b>Code</b> · <em>Service</em> · Pressure</div></div>
-  <button type="button" class="intro-skip" tabindex="-1">Skip ›</button>
-</div>
-<script src="assets/js/intro.js?v=1"></script>
 <div class="scroll-progress"><div class="scroll-progress-bar" id="sp"></div></div>
 
 <nav>
   <a class="nav-l" href="./" aria-label="Prabin Ayer, home"><span class="logo-swap"><img class="logo-img" src="/assets/img/logo-a.png" width="38" height="38" alt=""><img class="logo-img logo-b" src="/assets/img/logo-b.png" width="38" height="38" alt=""></span><span class="nav-name">Prabin Ayer</span></a>
   <button class="hamburger" id="hamburger" aria-label="Navigation menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   <div class="nav-links" id="nav-links">
-    <a href="./" class="active" onclick="closeMenu()">Overview</a>
+    <a href="./" class="active" aria-current="page" onclick="closeMenu()">Overview</a>
     <a href="computing" onclick="closeMenu()">Projects</a>
     <a href="skills" onclick="closeMenu()">Skills</a>
     <a href="certificates" onclick="closeMenu()">Certificates</a>
@@ -249,25 +175,31 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
   </div>
 </nav>
 
-<section id="hero">
-  <div class="hero-word" aria-hidden="true" data-text="DEVELOPER">DEVELOPER</div>
-  <div class="hero-inner">
-    <p class="hero-eyebrow"><span class="dot"></span>London · Available from August 2027</p>
-    <h1 class="hero-name reveal">Prabin Ayer</h1>
-    <p class="hero-tagline reveal"><span class="tech">Graduate software engineer</span></p>
-    <p class="hero-desc reveal">I built JD Esports Arena for players in Nepal. I run the tournament platform, from live brackets to wallet payments, using PostgreSQL, TypeScript and Android. I graduate from Coventry University London in July 2027 and am looking for roles across the UK.</p>
-    <div class="hero-cta reveal">
-      <a href="computing" class="btn btn-gold">View projects <span aria-hidden="true">&#8599;</span></a>
-      <a href="assets/Prabin_Ayer_CV.pdf" class="btn btn-ghost" download>Download CV</a>
-      <a href="https://github.com/AyerPrabin" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+<main id="content">
+<section class="opening" aria-labelledby="intro-title">
+  <div class="bio">
+    <div class="availability">London, UK &nbsp; / &nbsp; Available August 2027</div>
+    <h1 id="intro-title">Prabin <em>Ayer</em></h1>
+    <h2>Software engineer</h2>
+    <p>I build tournament software for players in Nepal. At <a href="computing#jd-esports-arena">JD Esports Arena</a>, I work on everything from live brackets to wallet payments using TypeScript, PostgreSQL and Android.</p>
+    <div class="actions">
+      <a class="primary" href="computing">View projects <span aria-hidden="true">&#8599;</span></a>
+      <a href="assets/Prabin_Ayer_CV.pdf" download>Download CV <span aria-hidden="true">&#8595;</span></a>
     </div>
-    <p class="hero-live"><span class="pulse" aria-hidden="true"></span><span><a href="https://jdesport.co.uk" target="_blank" rel="noopener">jdesport.co.uk</a> is live: <b data-stat="players">490+</b> players, <b data-stat="events">30+</b> events<span class="hero-live-date" hidden>, counted <time data-stat-date="updated"></time></span></span></p>
+    <div class="profiles"><a href="https://github.com/AyerPrabin">GitHub &#8599;</a><a href="https://www.linkedin.com/in/ayerprabin/">LinkedIn &#8599;</a><a href="#about">About me &#8595;</a></div>
   </div>
-  <div class="dot-stage" id="dot-stage">
-    <img class="dot-photo" src="assets/img/portrait-cut.webp" width="690" height="619" alt="Prabin Ayer" fetchpriority="high">
+  <div class="portrait">
+    <img src="assets/img/prabin-ayer.webp" alt="Prabin Ayer outdoors in London" width="800" height="800" fetchpriority="high">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0Q54 46 100 50Q54 54 50 100Q46 54 0 50Q46 46 50 0"/></svg>
   </div>
 </section>
-
+<section class="featured" aria-labelledby="work-title">
+  <div class="work-heading"><h2 id="work-title">Selected <em>work</em></h2><a href="computing">All projects &#8599;</a></div>
+  <div class="work-grid">
+    <a href="computing#jd-esports-arena"><div><small>Live platform</small><h3>JD Esports Arena</h3><p><b data-stat="players">799+</b> players &middot; <b data-stat="events">64+</b> events</p></div><img src="assets/img/jdesport-phone.jpg" alt="JD Esports Arena mobile homepage" loading="lazy"></a>
+    <a href="computing#jd-go"><div><small>Interactive demo</small><h3>JD Go</h3><p>Food, rooms and rides in Nepal</p></div><img src="assets/img/jdgo-phone.jpg" alt="JD Go restaurant directory" loading="lazy"></a>
+  </div>
+</section>
 <div class="overview-links quick-links" aria-label="On this page">
   <a href="#at-a-glance">At a glance</a><a href="#updates">Latest work</a><a href="#about">About me</a><a href="hospitality">Hospitality &nearr;</a>
 </div>
@@ -284,7 +216,7 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
       <div><dt>Strongest in</dt><dd>PostgreSQL, TypeScript, Python, backend APIs, testing and CI</dd></div>
     </dl>
     <div class="glance-proof">
-      <div class="skills-t" style="margin-top:0">Proof, not promises</div>
+      <div class="skills-t" style="margin-top:0">Project links</div>
       <a href="https://jdesport.co.uk" target="_blank" rel="noopener">Live product: jdesport.co.uk <span>→</span></a>
       <a href="https://github.com/AyerPrabin/jd-esports-arena/blob/master/docs/ARCHITECTURE.md" target="_blank" rel="noopener">System design doc <span>→</span></a>
       <a href="https://github.com/AyerPrabin/jd-esports-arena/blob/master/docs/POSTMORTEM-2026-11-07-egress.md" target="_blank" rel="noopener">Outage post-mortem <span>→</span></a>
@@ -354,7 +286,7 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
         </div>
         <div class="about-snap img-slot">
           <picture>
-            <source srcset="assets/img/prabin-ayer.webp" type="image/webp">
+            <source srcset="assets/img/portrait-2.webp" type="image/webp">
             <img src="assets/img/prabin-ayer.jpg" width="800" height="800" alt="Prabin Ayer, founder of JD Esports Arena" loading="lazy" onerror="imgFallback(this)">
           </picture>
           <div class="img-fallback"><span class="fb-icon">◈</span><span class="fb-label">Prabin</span></div>
@@ -401,6 +333,7 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
   </div>
 </section>
 
+</main>
 <footer>
   <div><div class="foot-logo">Prabin Ayer</div><div class="foot-sub">© 2026 Prabin Ayer · Built with purpose, London to Nepal</div></div>
   <div class="foot-links">
@@ -414,8 +347,6 @@ else setTimeout(function(){window.jdIntroDone();document.documentElement.classLi
 </footer>
 <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script src="assets/js/site.js?v=5"></script>
-<script type="module" src="assets/js/dot-hero.js?v=24"></script>
-<script>window.jdIntro.then(function(){setTimeout(function(){var s=document.getElementById('dot-stage');if(s&&!s.classList.contains('gl-on'))s.classList.add('revealed','no-gl')},5000)})</script>
 <script src="assets/js/chat-widget.js?v=2"></script>
 </body>
 </html>
